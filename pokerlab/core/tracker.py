@@ -66,6 +66,17 @@ def finish(hand: ActiveHand, ended_at: float, reason: str) -> CompletedHand:
                          hand.bets.record())
 
 
+def require_completed(hand: ActiveHand | CompletedHand) -> ActiveHand | CompletedHand:
+    """Deprecated compatibility shim.
+
+    Analysis accepts live and finished hands alike, so this no longer requires
+    a completed hand. New code can just pass the hand to the entry point.
+    """
+    if not isinstance(hand, (ActiveHand, CompletedHand)):
+        raise TypeError("Expected an ActiveHand or a CompletedHand")
+    return hand
+
+
 class HandTracker:
     """Tracks one table. Create one instance per table; nothing is shared."""
 
